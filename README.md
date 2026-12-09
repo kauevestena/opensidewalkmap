@@ -17,6 +17,7 @@ The index is a zero-build static MapLibre application:
 - `assets/site.css` is the shared responsive design system for the index and
   About pages;
 - `data/cities_data.csv` is the canonical node registry;
+- `data/regional_refresh.csv` assigns each node its quarterly regional refresh day;
 - `about.html` explains the project, modules and open-data pipeline.
 
 No generated map HTML, Folium, Python runtime, jQuery or Bootstrap is required.
@@ -33,6 +34,11 @@ Milan,9.1594985,45.46129315,https://opensidewalkmap.github.io/milan/
 The browser reads the registry directly, so the updated marker appears as soon
 as GitHub Pages publishes the commit. Node URLs must use HTTPS and end with a
 trailing slash.
+
+Add the lowercase city name to `data/regional_refresh.csv` at the same time.
+Choose an unused day from 1 to 28. Each node uses its assigned day in January,
+April, July and October, measured in UTC. A run that missed its date can catch
+up on the next invocation.
 
 ## Local preview
 

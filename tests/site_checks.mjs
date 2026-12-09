@@ -26,6 +26,24 @@ for (const [index, line] of csv.slice(1).entries()) {
   urls.add(url);
 }
 
+const refresh = read('data/regional_refresh.csv').trim().split(/\r?\n/);
+assert.equal(refresh[0], 'node_id,day_of_month');
+const scheduledNodes = new Set();
+const refreshDays = new Set();
+for (const row of refresh.slice(1)) {
+  const fields = row.split(',');
+  assert.equal(fields.length, 2, `Invalid refresh schedule row: ${row}`);
+  const [nodeId, rawDay] = fields;
+  const day = Number(rawDay);
+  assert.ok(names.has(nodeId), `Unknown scheduled node: ${nodeId}`);
+  assert.ok(!scheduledNodes.has(nodeId), `Duplicate scheduled node: ${nodeId}`);
+  assert.match(rawDay, /^([1-9]|1[0-9]|2[0-8])$/, `Invalid day for ${nodeId}`);
+  assert.ok(!refreshDays.has(day), `Duplicate regional refresh day: ${day}`);
+  scheduledNodes.add(nodeId);
+  refreshDays.add(day);
+}
+assert.deepEqual(scheduledNodes, names, 'Every node in the index must have an assigned refresh day');
+
 const indexHtml = read('index.html');
 const aboutHtml = read('about.html');
 const mapScript = read('assets/index-map.js');
